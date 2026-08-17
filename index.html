@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skandha Sridhar — Full-Stack Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --void:#0B0B14;
+    --void-soft:#14131F;
+    --paper:#FAF9FB;
+    --card:#FFFFFF;
+    --violet:#7C3AED;
+    --violet-soft:#EFE4FD;
+    --coral:#FF5D73;
+    --coral-soft:#FFE3E8;
+    --gold:#FFC857;
+    --ink:#151221;
+    --slate:#5C5A6E;
+    --slate-light:#9F9CB4;
+    --line:#EAE7F2;
+    --display:'Bricolage Grotesque', sans-serif;
+    --body:'Inter', sans-serif;
+    --mono:'Space Mono', monospace;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{ margin:0; font-family:var(--body); color:var(--ink); background:var(--paper); line-height:1.6; overflow-x:hidden; }
+  @media (prefers-reduced-motion: reduce){ *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;} }
+  a{ color:inherit; }
+  .wrap{ max-width:1100px; margin:0 auto; padding:0 28px; }
+  .eyebrow{ font-family:var(--mono); font-size:12.5px; letter-spacing:0.05em; color:var(--violet); }
+  :focus-visible{ outline:2px solid var(--violet); outline-offset:3px; }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    background:var(--void);
+    color:#F3F1F8;
+    padding:88px 0 70px;
+    overflow:hidden;
+  }
+  .blob{
+    position:absolute;
+    top:-220px; right:-160px;
+    width:640px; height:640px;
+    border-radius:50%;
+    background:conic-gradient(from 180deg, var(--violet), var(--coral), var(--gold), var(--violet));
+    filter:blur(90px);
+    opacity:0.45;
+    animation: spin 18s linear infinite;
+  }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+  .hero-inner{ position:relative; z-index:1; }
+  .hero-top{
+    display:flex; justify-content:space-between; align-items:center;
+    margin-bottom:56px; font-family:var(--mono); font-size:12.5px; color:var(--slate-light);
+  }
+  .hero-top .dot{ color:var(--gold); }
+  h1{
+    font-family:var(--display); font-weight:800; font-size:clamp(3rem, 8vw, 5.6rem);
+    line-height:0.98; margin:14px 0 18px; letter-spacing:-0.02em;
+    background:linear-gradient(100deg, #FFFFFF 30%, #C9B8F5 60%, #FF9BAA 90%);
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+  }
+  .role-line{ font-family:var(--mono); color:#D8D4E8; font-size:16px; margin-bottom:20px; max-width:600px; }
+  .hero-desc{ color:#C6C2D9; font-size:17px; max-width:600px; margin-bottom:34px; }
+  .hero-desc strong{ color:#F3F1F8; }
+  .cta-row{ display:flex; gap:12px; flex-wrap:wrap; }
+  .btn{
+    font-family:var(--body); font-weight:600; font-size:14.5px; padding:13px 22px; border-radius:10px;
+    text-decoration:none; display:inline-flex; align-items:center; gap:8px;
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .btn:hover{ transform:translateY(-2px); }
+  .btn-primary{
+    background:linear-gradient(100deg, var(--violet), var(--coral));
+    color:#fff; box-shadow:0 10px 26px -10px rgba(124,58,237,.65);
+  }
+  .btn-ghost{ background:rgba(255,255,255,0.06); color:#EDEAF6; border:1px solid rgba(237,234,247,0.22); }
+
+  /* ---------- MARQUEE (signature element) ---------- */
+  .marquee-band{
+    position:relative;
+    background:linear-gradient(100deg, var(--violet), var(--coral));
+    padding:16px 0;
+    transform:rotate(-1.2deg);
+    margin:-28px 0 46px;
+    overflow:hidden;
+    box-shadow:0 12px 30px -14px rgba(124,58,237,.5);
+  }
+  .marquee-track{
+    display:flex;
+    white-space:nowrap;
+    animation: scroll 26s linear infinite;
+    width:max-content;
+  }
+  .marquee-track span{
+    font-family:var(--mono); font-weight:700; font-size:15px; color:#fff;
+    padding:0 26px; letter-spacing:0.02em;
+  }
+  .marquee-track span.sep{ color:rgba(255,255,255,0.55); font-weight:400; }
+  @keyframes scroll{
+    from{ transform:translateX(0); }
+    to{ transform:translateX(-50%); }
+  }
+
+  /* ---------- SECTIONS ---------- */
+  section{ padding:60px 0; }
+  .section-head{ margin-bottom:34px; }
+  h2{ font-family:var(--display); font-weight:800; font-size:2.1rem; margin:8px 0 0; letter-spacing:-0.01em; color:var(--ink); }
+  .about-text{ font-size:16.5px; color:#333B4A; max-width:740px; }
+  .about-text strong{ color:var(--violet); }
+
+  /* Experience — color-coded timeline, no pills */
+  .timeline{ display:flex; flex-direction:column; gap:22px; }
+  .tl-item{
+    background:var(--card);
+    border-radius:14px;
+    padding:26px 28px;
+    border-left:5px solid var(--violet);
+    box-shadow:0 4px 18px -12px rgba(21,18,33,0.18);
+  }
+  .tl-item.devops{ border-left-color:var(--coral); }
+  .tl-item.earlier{ opacity:0.82; }
+  .tl-top{ display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:6px; margin-bottom:4px; }
+  .tl-title{ font-family:var(--display); font-weight:700; font-size:1.15rem; }
+  .tl-tag{ font-family:var(--mono); font-size:11.5px; color:var(--slate-light); text-transform:uppercase; letter-spacing:.04em; }
+  .tl-company{ font-size:13.5px; color:var(--slate); margin-bottom:14px; }
+  .tl-list{ margin:0; padding-left:20px; }
+  .tl-list li{ margin-bottom:8px; font-size:14.5px; color:#333B4A; }
+  .tl-item.earlier .tl-list li{ font-size:14px; color:var(--slate); }
+
+  /* Skills */
+  .skill-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(230px,1fr)); gap:16px; }
+  .skill-card{ background:var(--card); border:1px solid var(--line); border-radius:12px; padding:20px 22px; position:relative; overflow:hidden; }
+  .skill-card::before{
+    content:''; position:absolute; top:0; left:0; right:0; height:4px;
+    background:linear-gradient(90deg, var(--violet), var(--coral));
+  }
+  .skill-cat{ font-family:var(--mono); font-size:11.5px; color:var(--violet); margin-bottom:10px; text-transform:uppercase; letter-spacing:.03em; }
+  .chip-row{ display:flex; flex-wrap:wrap; gap:7px; }
+  .chip{ font-size:12.5px; background:var(--violet-soft); color:#4C1D95; padding:5px 11px; border-radius:999px; font-weight:600; }
+  .chip.alt{ background:var(--coral-soft); color:#9F1239; }
+
+  /* Projects */
+  .proj-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(280px,1fr)); gap:20px; }
+  .proj-card{
+    background:var(--card); border:1px solid var(--line); border-radius:14px; padding:24px 26px;
+    display:flex; flex-direction:column; gap:10px;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .proj-card:hover{ transform:translateY(-4px); box-shadow:0 16px 30px -18px rgba(21,18,33,0.25); }
+  .proj-title{ font-family:var(--display); font-weight:700; font-size:1.08rem; }
+  .proj-desc{ font-size:14px; color:#333B4A; flex-grow:1; }
+  .proj-stack{ font-family:var(--mono); font-size:11.5px; color:var(--slate); }
+
+  /* Education & Certs */
+  .ed-grid{ display:grid; grid-template-columns:1fr 1fr; gap:32px; }
+  .ed-card{ background:var(--card); border:1px solid var(--line); border-radius:14px; padding:26px 28px; }
+  .ed-card h3{ font-family:var(--display); font-weight:700; font-size:1.1rem; margin:0 0 12px; }
+  .ed-card p{ font-size:14.5px; color:#333B4A; margin:0 0 6px; }
+  .cert-item{ font-size:14px; color:#333B4A; padding:9px 0; border-bottom:1px solid var(--line); }
+  .cert-item:last-child{ border-bottom:none; }
+
+  /* Footer */
+  footer{ background:var(--void); color:#C6C2D9; padding:52px 0 34px; position:relative; overflow:hidden; }
+  .footer-top{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px; margin-bottom:26px; }
+  .footer-name{ font-family:var(--display); font-weight:800; font-size:1.4rem; color:#fff; }
+  .footer-links{ display:flex; gap:22px; flex-wrap:wrap; font-size:14px; }
+  .footer-links a{ text-decoration:none; color:#C6C2D9; }
+  .footer-links a:hover{ color:var(--gold); }
+  .footer-bottom{ border-top:1px solid rgba(255,255,255,0.1); padding-top:20px; font-family:var(--mono); font-size:12px; color:#5C5A6E; }
+
+  @media (max-width: 860px){
+    .ed-grid{ grid-template-columns:1fr; }
+    .blob{ width:420px; height:420px; top:-140px; right:-140px; }
+  }
+
+  .reveal{ opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .6s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="blob"></div>
+  <div class="wrap hero-inner">
+    <div class="hero-top">
+      <span><span class="dot">●</span> available for opportunities</span>
+      <span>Bangalore, India</span>
+    </div>
+    <div class="eyebrow">// FULL-STACK DEVELOPER</div>
+    <h1>Skandha<br>Sridhar</h1>
+    <div class="role-line">Frontend · Backend · Database — and everything it takes to ship them</div>
+    <p class="hero-desc">
+      I build complete features end to end, and I've spent real time on the other side of the
+      fence too — owning the <strong>CI/CD pipelines and quality gates</strong> that got that code into
+      production. Most developers pick a lane. I've worked both.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="mailto:skandhacharan@gmail.com">Email Me</a>
+      <a class="btn btn-ghost" href="https://linkedin.com/in/skandha-sridhar-9a6aa1261" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn-ghost" href="https://github.com/skandha-01" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn btn-ghost" href="./Skandha_Sridhar_Resume.docx" download>Download Résumé ↓</a>
+    </div>
+  </div>
+</div>
+
+<div class="marquee-band">
+  <div class="marquee-track">
+    <span>FULL-STACK DEVELOPMENT</span><span class="sep">/</span>
+    <span>ANGULAR</span><span class="sep">/</span>
+    <span>ASP.NET CORE</span><span class="sep">/</span>
+    <span>SQL SERVER</span><span class="sep">/</span>
+    <span>AZURE DEVOPS</span><span class="sep">/</span>
+    <span>SONARQUBE</span><span class="sep">/</span>
+    <span>CI/CD</span><span class="sep">/</span>
+    <span>AGILE &amp; SCRUM</span><span class="sep">/</span>
+    <span>FULL-STACK DEVELOPMENT</span><span class="sep">/</span>
+    <span>ANGULAR</span><span class="sep">/</span>
+    <span>ASP.NET CORE</span><span class="sep">/</span>
+    <span>SQL SERVER</span><span class="sep">/</span>
+    <span>AZURE DEVOPS</span><span class="sep">/</span>
+    <span>SONARQUBE</span><span class="sep">/</span>
+    <span>CI/CD</span><span class="sep">/</span>
+    <span>AGILE &amp; SCRUM</span><span class="sep">/</span>
+  </div>
+</div>
+
+<section class="wrap reveal">
+  <div class="section-head">
+    <div class="eyebrow">// ABOUT</div>
+    <h2>Summary</h2>
+  </div>
+  <p class="about-text">
+    Junior Software Engineer with full-stack development experience across the frontend, backend,
+    and database layers, currently contributing to a client project spanning the full stack. In a
+    previous project, served as a critical resource owning <strong>CI/CD pipelines</strong> and
+    code-quality gates for an enterprise-scale application. <strong>Claude Certified Architect
+    (Foundations)</strong> by Anthropic. Quick to learn new tooling, and effective at working across
+    the stack with QA, analysts, and cross-functional teams.
+  </p>
+</section>
+
+<section class="wrap reveal">
+  <div class="section-head">
+    <div class="eyebrow">// EXPERIENCE</div>
+    <h2>Where I've worked</h2>
+  </div>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-top">
+        <span class="tl-title">.NET Full-Stack Development — SQL &amp; Angular</span>
+        <span class="tl-tag">Current</span>
+      </div>
+      <div class="tl-company">Cognizant Technology Solutions · Bangalore, India</div>
+      <ul class="tl-list">
+        <li>Develop and maintain application features using ASP.NET Core, Angular, and SQL Server, working across the full stack from API endpoints to UI components.</li>
+        <li>Design and optimize SQL Server queries, stored procedures, and schema changes to support application data requirements.</li>
+        <li>Build reusable Angular components and integrate them with backend REST APIs built in ASP.NET Core.</li>
+        <li>Collaborate with QA and business analysts to translate requirements into working features within Agile sprints.</li>
+      </ul>
+    </div>
+
+    <div class="tl-item devops">
+      <div class="tl-top">
+        <span class="tl-title">Azure DevOps &amp; Code Quality Engineering</span>
+        <span class="tl-tag">Previous</span>
+      </div>
+      <div class="tl-company">Cognizant Technology Solutions · Bangalore, India</div>
+      <ul class="tl-list">
+        <li>Owned Azure DevOps CI/CD pipeline configuration, release deployments, and work-item tracking for an enterprise-scale application.</li>
+        <li>Managed SonarQube code-quality gates and administered Linux servers, including vulnerability scanning and remediation.</li>
+        <li>Conducted training sessions on Azure DevOps usage and scripted against its REST API for routine automation.</li>
+      </ul>
+    </div>
+
+    <div class="tl-item earlier">
+      <div class="tl-top">
+        <span class="tl-title">.NET Full-Stack Development — SQL &amp; Angular</span>
+        <span class="tl-tag">Earlier</span>
+      </div>
+      <div class="tl-company">Cognizant Technology Solutions · Bangalore, India</div>
+      <ul class="tl-list">
+        <li>Built and maintained application features using ASP.NET Core, Angular, and SQL Server across the full stack.</li>
+        <li>Worked with SQL Server for data modeling and query optimization, and Angular for frontend component development.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="wrap reveal">
+  <div class="section-head">
+    <div class="eyebrow">// SKILLS</div>
+    <h2>Toolbox</h2>
+  </div>
+  <div class="skill-grid">
+    <div class="skill-card">
+      <div class="skill-cat">Frontend</div>
+      <div class="chip-row">
+        <span class="chip alt">Angular</span><span class="chip alt">HTML</span><span class="chip alt">CSS</span><span class="chip alt">JavaScript</span><span class="chip alt">Bootstrap</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-cat">Backend / .NET</div>
+      <div class="chip-row">
+        <span class="chip">.NET Core</span><span class="chip">ASP.NET Web API</span><span class="chip">Entity Framework Core</span><span class="chip">MVC</span><span class="chip">REST API Design</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-cat">Databases</div>
+      <div class="chip-row">
+        <span class="chip">SQL Server</span><span class="chip">MySQL</span><span class="chip">T-SQL Query Optimization</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-cat">Languages</div>
+      <div class="chip-row">
+        <span class="chip">C#</span><span class="chip">SQL</span><span class="chip">Python</span><span class="chip">C</span><span class="chip">C++</span><span class="chip">JavaScript</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-cat">Cloud &amp; DevOps</div>
+      <div class="chip-row">
+        <span class="chip">Azure DevOps</span><span class="chip">SonarQube</span><span class="chip">Git</span><span class="chip">Linux</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-cat">Methodologies</div>
+      <div class="chip-row">
+        <span class="chip">Agile / Scrum</span><span class="chip">SDLC</span><span class="chip">ITIL 4</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-cat">AI Tools</div>
+      <div class="chip-row">
+        <span class="chip">Claude (Certified Architect — Foundations)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap reveal">
+  <div class="section-head">
+    <div class="eyebrow">// PROJECTS</div>
+    <h2>Things I've built</h2>
+  </div>
+  <div class="proj-grid">
+    <div class="proj-card">
+      <div class="proj-title">Aviation Anomaly Detection &amp; Flight Analytics</div>
+      <div class="proj-desc">ML system detecting irregularities in post-flight sensor telemetry, with an interactive Matplotlib/Tkinter visualization UI.</div>
+      <div class="proj-stack">stack: IForest · GMM · LOF · ARIMA · Python</div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-title">Car Price Prediction System</div>
+      <div class="proj-desc">Predictive ML model forecasting used-car prices with a live Streamlit interface for real-time input.</div>
+      <div class="proj-stack">stack: XGBoost · Scikit-Learn · Streamlit</div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-title">Augmented Reality for Education</div>
+      <div class="proj-desc">AR visualization platform delivering immersive, multi-subject STEM learning models.</div>
+      <div class="proj-stack">stack: Unity · C# · Vuforia · Blender</div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-title">Student Result Management System</div>
+      <div class="proj-desc">Secure full-stack grading portal with automated result publishing and an admin dashboard.</div>
+      <div class="proj-stack">stack: PHP · SQL · HTML/CSS</div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-title">IoT-Based Home Automation</div>
+      <div class="proj-desc">IoT-controlled smart-home simulation for remote, wireless appliance control.</div>
+      <div class="proj-stack">stack: Arduino · Blynk Cloud</div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap reveal">
+  <div class="section-head">
+    <div class="eyebrow">// BACKGROUND</div>
+    <h2>Education &amp; Certifications</h2>
+  </div>
+  <div class="ed-grid">
+    <div class="ed-card">
+      <h3>Education</h3>
+      <p><strong>Bachelor of Engineering, Computer Science</strong></p>
+      <p>MVJ College of Engineering, Bangalore — 2020–2024</p>
+      <p style="color:var(--slate-light); font-size:13.5px;">Coursework: Machine Learning, Data Analytics, Blockchain, Software Engineering, Compiler Design, Operating Systems</p>
+    </div>
+    <div class="ed-card">
+      <h3>Certifications</h3>
+      <div class="cert-item">Claude Certified Architect – Foundations — Anthropic (Aug 2026)</div>
+      <div class="cert-item">C# RESTful API &amp; WPF Core with MS SQL &amp; EF Core — Udemy</div>
+      <div class="cert-item">Introduction to Service Management (ITIL 4) — Udemy</div>
+      <div class="cert-item">Microservices Architecture — Udemy</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-name">Skandha Sridhar</div>
+      <div class="footer-links">
+        <a href="mailto:skandhacharan@gmail.com">skandhacharan@gmail.com</a>
+        <a href="tel:+919880464598">+91 9880464598</a>
+        <a href="https://linkedin.com/in/skandha-sridhar-9a6aa1261" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/skandha-01" target="_blank" rel="noopener">GitHub</a>
+        <a href="./Skandha_Sridhar_Resume.docx" download>Download Résumé</a>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 Skandha Sridhar · Bangalore, India</div>
+  </div>
+</footer>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  });
+</script>
+
+</body>
+</html>
